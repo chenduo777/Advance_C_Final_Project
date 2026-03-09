@@ -3,10 +3,11 @@ OBJ = data.o ui.o main.o
 
 EXE = run
 all: $(EXE)
-.c.o: ; $(CC) -c $*.c
+%.o: %.c
+	$(CC) -c $< -o $@
 
 $(EXE): $(OBJ)
 	$(CC) -o $@ $(OBJ)
 
 clean:
-	del -rf $(EXE).exe *.o *.d core
+	rm -f $(EXE).exe $(EXE) *.o *.d core

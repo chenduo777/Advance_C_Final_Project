@@ -21,7 +21,7 @@ extern int SizeofRemaining;
 //----------------------------------------------------------------------------------
 
 tDataPath* Create_Init_DataPath(tDataHead *head) {
-    //å»ºç??ä¸¦å??å§????è·¯å??
+    //å»ºç«‹ä¸¦åˆå§‹åŒ–è·¯å¾‘
     tDataPath* root = (tDataPath*)malloc(sizeof(tDataPath));
     strcpy(root->folder,"root");
     root->next = NULL;
@@ -32,7 +32,7 @@ tDataPath* Create_Init_DataPath(tDataHead *head) {
 }
 
 tDataHead* Create_Init_DataHead(char Name[]) {
-    //å»ºç??ä¸¦å??å§????Head
+    //å»ºç«‹ä¸¦åˆå§‹åŒ–Head
     tDataHead* head = (tDataHead*)malloc(sizeof(tDataHead));
     strcpy(head->Name,Name);
     head->next = NULL;
@@ -56,48 +56,48 @@ void Del_DataPath(tDataPath *curr_Path){
 void FolderSpaceFree(tDataHead* head) {
     int flag = 0;
 
-    if (head->next != NULL) {                         //??¥å????®é????§é??ç©?
+    if (head->next != NULL) {                         //è‹¥è³‡æ–™å¤¾éç©º
         tDataTree* temp = head->next;
         tDataTree* prev=NULL;
 
         while (flag == 0) {                           
-            prev = temp;                              //??²å????¶å??ç¯?é»?
+            prev = temp;                              //ç´€éŒ„ç•¶å‰ç¯€é»
 
-            if (temp->Right != NULL) {                //??¥é??ç©?
-                temp = temp->Right;                   //ç¹¼ç??èµ°è¨ª
-            }else {                                   //??¥ç©º
-                flag = 1;                             //??????æ¨?ï¼???«é?¢while
+            if (temp->Right != NULL) {                //è‹¥æœ‰å³ç¯€é»
+                temp = temp->Right;                   //ç¹¼çºŒèµ°è¨ª
+            }else {                                   //è‹¥ç‚ºç©º
+                flag = 1;                             //è¨­å®šæ——æ¨™ï¼Œè·³å‡ºwhile
             }
 
-            if (prev->parent == NULL) {     //??¥ç?¶å??ç¯?é»???¡å??ç¯?é»?(??³ç?¶å??ç¯?é»???ºå????®é????§ç¬¬ä¸?ç­?è³????)
-                head->next = NULL;          //??·é??Head???çµ?
-            }else {                         //??¥é??å­???®é????§ç¬¬ä¸?ç­?è³????
-                prev->parent->Right = NULL; //??·é????????ä¸?è³????ä¹????çµ?
+            if (prev->parent == NULL) {     //è‹¥ç„¡çˆ¶ç¯€é»(æ­¤ç‚ºç¬¬ä¸€ç­†è³‡æ–™)
+                head->next = NULL;          //åˆ‡æ–·èˆ‡Headé€£çµ
+            }else {                         //è‹¥æœ‰çˆ¶ç¯€é»
+                prev->parent->Right = NULL; //åˆ‡æ–·èˆ‡å‰ä¸€ç¯€é»ä¹‹é€£çµ
             }
 
-            if (prev->folder == 1) {                 //??¥ç?¶å??ç¯?é»???ºè?????å¤?
-                FolderSpaceFree(prev->Left);         //ç¹¼ç?????è¿´è©²å­???®é????§è?????ç¯?é»?
-            }else {                                  //??¥ç?¶å??ç¯?é»???ºæ??æ¡?
-                SizeofRemaining += prev->size;       //??©é??ç©ºé??'??????'content??§å®¹å¤§å??
-                free(prev->content);                 //?????¾content??§å®¹ç©ºé??
+            if (prev->folder == 1) {                 //è‹¥ç‚ºè³‡æ–™å¤¾
+                FolderSpaceFree(prev->Left);         //éè¿´å‘¼å«é‡‹æ”¾å…§éƒ¨ç©ºé–“
+            }else {                                  //è‹¥ç‚ºæª”æ¡ˆ
+                SizeofRemaining += prev->size;       //åŠ å›é‡‹æ”¾å…§å®¹å¤§å°
+                free(prev->content);                 //é‡‹æ”¾contentè¨˜æ†¶é«”
             }
-            SizeofRemaining += sizeof(tSaveFormat);  //??©é??ç©ºé??'??????'çµ?æ§?å¤§å??
-            free(prev);                              //?????¾è?????ç¯?é»?ç©ºé??
+            SizeofRemaining += sizeof(tSaveFormat);  //åŠ å›çµæ§‹å¤§å°
+            free(prev);                              //é‡‹æ”¾ç¯€é»
         }
     }
-    free(head);                                      //?????¾Headçµ?æ§?ç©ºé??
+    free(head);                                      //é‡‹æ”¾Head
 }
 
 tDataTree* OPER_LoadDump(int *SizeOfPartition){
     FILE* fp;
     tDataTree *TreeRoot,*TreePrev;
-    tDataPath *PathRoot=Create_Init_DataPath(NULL);   //è³????å¤¾stack
+    tDataPath *PathRoot=Create_Init_DataPath(NULL);   //è·¯å¾‘Stack
     tDataPath *PathCurr=PathRoot;                    
     struct stat st;
     char LoadFile[15];
     int first=1,Head=0;
 
-    do{                                               //è®????æª?æ¡?
+    do{                                               //è®€å–æª”æ¡ˆ
         printf("Load Flie Name:");
         scanf("%s", LoadFile);
 
@@ -110,19 +110,19 @@ tDataTree* OPER_LoadDump(int *SizeOfPartition){
         }
     }while(fp == NULL);
     
-    stat(LoadFile, &st);                                           //??²å??æª?æ¡?å¤§å??(Byte)
+    stat(LoadFile, &st);                                           //å–å¾—æª”æ¡ˆå¤§å°
     fread(SizeOfPartition,sizeof(int),1,fp);
-    SizeofRemaining=(*SizeOfPartition-sizeof(int));                //??´æ?°è?³è?????
+    SizeofRemaining=(*SizeOfPartition-sizeof(int));                //æ›´æ–°å‰©é¤˜ç©ºé–“
 
-    if(ftell(fp) >= st.st_size){                                   //è¡¨ç¤ºçµ?æ§???§ç?¡è?????
+    if(ftell(fp) >= st.st_size){                                   //è¡¨ç¤ºæœªå„²å­˜è³‡æ–™
         return NULL;                                   
     }
  
-    while(ftell(fp) < st.st_size){                                 //??¤æ?·æ??æ¡?çµ?å°?
-        tDataTree *TreeTemp=(tDataTree*)malloc(sizeof(tDataTree)); //????????°å??æ¨¹ç??çµ?æ§?
-        tSaveFormat temp;                                          //??²å??çµ?æ§?
+    while(ftell(fp) < st.st_size){                                 //èµ°è¨ªæ‰€æœ‰è³‡æ–™
+        tDataTree *TreeTemp=(tDataTree*)malloc(sizeof(tDataTree)); //é…ç½®ç©ºé–“
+        tSaveFormat temp;                                          //å„²å­˜æ ¼å¼
         SizeofRemaining-=sizeof(tSaveFormat);
-        fread(&temp, sizeof(tSaveFormat), 1, fp);                  //è®????ä¸??????²å??ç¯?é»?
+        fread(&temp, sizeof(tSaveFormat), 1, fp);                  //è®€å–ç•¶å‰ç¯€é»
 
         strcpy(TreeTemp->FileName,temp.Name);
         TreeTemp->content=NULL;
@@ -133,13 +133,13 @@ tDataTree* OPER_LoadDump(int *SizeOfPartition){
 
         //--------------------------------------------------------------
 
-        if(first){                                                 //æª?æ¡???§é?????ç¯?é»???ºroot
+        if(first){                                                 //ç¬¬ä¸€ç­†
             TreeRoot=TreeTemp;
             TreeTemp->parent=NULL;
             first=0;
         }else{                                                      
-            if(temp.first){                                        //??¥è???????ºé?????æª?æ¡?ï¼?è¡¨ç¤º??ºå????®é??
-                tDataPath *PathTemp=PathCurr;                      //å¾?stack??§ç?²å??Headè³?è¨?
+            if(temp.first){                                        //ä¸‹å±¤ç¬¬ä¸€ç­†
+                tDataPath *PathTemp=PathCurr;                      //å–å¾—HeadæŒ‡æ¨™
 
                 PathCurr->Head->next=TreeTemp;
                 TreeTemp->parent=NULL;
@@ -148,21 +148,21 @@ tDataTree* OPER_LoadDump(int *SizeOfPartition){
                 PathCurr=PathCurr->prev;
                 free(PathTemp);
             }else{ 
-                TreePrev->Right=TreeTemp;                          //??¥é??é¦?ç¯?é»?ï¼?????????????çµ?
+                TreePrev->Right=TreeTemp;                          //åŒå±¤é€£çµ
                 TreeTemp->parent=TreePrev;
             }
         }
   
-        if(TreeTemp->folder==1){                                   //??ºè?????å¤?
+        if(TreeTemp->folder==1){                                   //è‹¥ç‚ºè³‡æ–™å¤¾
             TreeTemp->Left=Create_Init_DataHead(TreeTemp->FileName);
-            if(TreeTemp->size==-1){                                //-1 å­???®é????§ç?¡æ??æ¡?
-                TreeTemp->Left->next=NULL;                         //å­???®é??è¨­ç?ºNULL
+            if(TreeTemp->size==-1){                                //ç©ºè³‡æ–™å¤¾
+                TreeTemp->Left->next=NULL;                         //ç„¡å­ç¯€é»
             }else{
                 Add_DataPath(PathCurr,TreeTemp->FileName,TreeTemp->Left);
                 PathCurr=PathCurr->next;                           //push stack
             }
-        }else{                                                     //??ºæ??æ¡?ç¯?é»?
-            char *content=(char*)malloc(temp.size);                //ç¹¼ç??è®????æª?æ¡?
+        }else{                                                     //è‹¥ç‚ºæª”æ¡ˆ
+            char *content=(char*)malloc(temp.size);                //è®€å–å…§å®¹
             SizeofRemaining-=temp.size;
             fread(content,temp.size,1,fp);
             TreeTemp->content=content;
@@ -178,77 +178,77 @@ void OPER_SaveDump(tDataHead *head,int SizeOfPartition,tDataPath *root){
     int flag=0;                              
     FILE *fp = fopen("my_fs.dump", "wb");
 
-    fwrite(&SizeOfPartition,sizeof(int),1,fp);        //??²å??å¤§å??è³?è¨?
+    fwrite(&SizeOfPartition,sizeof(int),1,fp);        //å¯«å…¥å¤§å°è³‡è¨Š
     if(head->next==NULL){
         return;
     }
 
     while(flag == 0){                           
         tSaveFormat SaveTemp;       //Name[],folder?,first?,finish?,size?                           
-        prev = temp;                                           //??²å????¶å??ç¯?é»?
+        prev = temp;                                           //ç•¶å‰ç¯€é»
 
-        if(temp->Right != NULL){                               //??¥é??ç©?
-            temp = temp->Right;                                 //ç¹¼ç??èµ°è¨ª
-        }else{                                                 //??¥ç©º
-            flag = 1;                                           //??????æ¨?ï¼???«é?¢while
+        if(temp->Right != NULL){                               //è‹¥æœ‰å³ç¯€é»
+            temp = temp->Right;                                //ç¹¼çºŒèµ°è¨ª
+        }else{                                                 //å¦å‰‡
+            flag = 1;                                          //è¨­å®šæ——æ¨™
         }
 
-        if(prev->folder == 1){                                 //??¥ç?¶å??ç¯?é»???ºè?????å¤?
+        if(prev->folder == 1){                                 //è‹¥ç‚ºè³‡æ–™å¤¾
             strcpy(SaveTemp.Name,prev->FileName);
             SaveTemp.folder=1;
             SaveTemp.first=(prev->parent==NULL)?1:0;
             SaveTemp.finish=flag;
 
-            if(prev->Left->next==NULL){                        //??¹æ?????:??ºç©º
+            if(prev->Left->next==NULL){                        //ç©ºè³‡æ–™å¤¾
                 SaveTemp.size=-1;
-            }else{                                             //???ç©?
+            }else{                                             //æœ‰å…§å®¹
                 SaveTemp.size=0;
                 Add_DataPath(curr_Path,prev->FileName,prev->Left);
-                curr_Path=curr_Path->next;                     //stackä½????
+                curr_Path=curr_Path->next;                     //stackæ–°å¢
             }
-            fwrite(&SaveTemp,sizeof(tSaveFormat),1,fp);        //æª?æ¡?å¯«å??
-        }else{                                                 //??¥ç?¶å??ç¯?é»???ºæ??æ¡?
+            fwrite(&SaveTemp,sizeof(tSaveFormat),1,fp);        //å¯«å…¥
+        }else{                                                 //è‹¥ç‚ºæª”æ¡ˆ
             strcpy(SaveTemp.Name,prev->FileName);
             SaveTemp.folder=0;
             SaveTemp.first=(prev->parent==NULL)?1:0;
             SaveTemp.finish=flag;
             SaveTemp.size=prev->size;
 
-            fwrite(&SaveTemp,sizeof(tSaveFormat),1,fp);        //çµ?æ§?å¯«å??
-            fwrite((void*)prev->content,prev->size,1,fp);      //æª?æ¡?å¯«å??
-            free(prev->content);                               //?????¾content??§å®¹ç©ºé??
+            fwrite(&SaveTemp,sizeof(tSaveFormat),1,fp);        //å¯«å…¥çµæ§‹
+            fwrite((void*)prev->content,prev->size,1,fp);      //å¯«å…¥å…§å®¹
+            free(prev->content);                               //é‡‹æ”¾å…§å®¹è¨˜æ†¶é«”
         }
-        free(prev);                                            //?????¾è?????ç¯?é»?ç©ºé??
+        free(prev);                                            //é‡‹æ”¾ç¯€é»
         
-        if(strcmp(curr_Path->folder,"root") && flag==1){       //??¥æ·±åº¦èµ°è¨ªå?????
-            tDataPath *Path_temp=curr_Path;                    //ä½?stackä»????è³????å¤¾ç??é»?
+        if(strcmp(curr_Path->folder,"root") && flag==1){       //é€€å›ä¸Šä¸€å±¤
+            tDataPath *Path_temp=curr_Path;                    //é‡‹æ”¾è·¯å¾‘ç¯€é»
 
             temp=curr_Path->Head->next;                        
             Del_DataPath(curr_Path);
             curr_Path=curr_Path->prev;
             free(Path_temp);
 
-            flag=0;                                            //ç¹¼ç??èµ°è¨ª
+            flag=0;                                            //ç¹¼çºŒèµ°è¨ª
         }
     }   
-    fclose(fp);                                                //??????æª?æ¡????æ¨?
+    fclose(fp);                                                //é—œé–‰æª”æ¡ˆ
 }
 
 void OPER_ls(tDataHead* head) {
-    if (head->next == NULL) {                              //Head->next??ºNULLè¡¨ç¤ºè©²è·¯å¾???ºç©º
+    if (head->next == NULL) {                              //ç©ºè³‡æ–™å¤¾
         printf("\n");
         return;
     }
     tDataTree* temp = head->next;
 
-    while (temp != NULL) {                                 //èµ°è¨ªç¯?é»?
-        if (temp->folder == 1) {                           //????????ºè?????å¤?
-            printf("\x1B[0;34m""%s ", temp->FileName);       //?????²å?????
-        }else {                                            //?????????è³????å¤?
-            printf("\x1B[0m""%s ", temp->FileName);          //é»???²å?????
+    while (temp != NULL) {                                 //èµ°è¨ª
+        if (temp->folder == 1) {                           //è‹¥ç‚ºè³‡æ–™å¤¾
+            printf("\x1B[0;34m""%s ", temp->FileName);       //è—å­—
+        }else {                                            //è‹¥ç‚ºæª”æ¡ˆ
+            printf("\x1B[0m""%s ", temp->FileName);          //ç™½å­—
         }
 
-        if (temp->Right == NULL) {                         //èµ°è¨ªå®????
+        if (temp->Right == NULL) {                         //åˆ°åº•
             break;
         }
         temp = temp->Right;
@@ -257,7 +257,7 @@ void OPER_ls(tDataHead* head) {
 }
 
 int OPER_cd(char target[],tDataPath *root,tDataPath *curr_Path){
-    if(!strcmp("\0",target)){                    //è¼¸å?¥ä????®æ??è·¯å??"???ç¨?"ä¸???¯ç?ºç©º
+    if(!strcmp("\0",target)){                    //é˜²å‘†
         printf("Path Name cannot be empty!\n");
         return -1;
     }
@@ -267,39 +267,39 @@ int OPER_cd(char target[],tDataPath *root,tDataPath *curr_Path){
     tDataHead *head=curr_Path->Head;
 
     
-    if(!strcmp(target,"..")){                                           //å¾?ä¸?å±?
-        if(!strcmp(head->Name,"root")){                                 //ä½¿ç?¨Headç¢ºè????¯å?¦å·²??¨æ?¹ç?®é??
+    if(!strcmp(target,"..")){                                           //å›ä¸Šå±¤
+        if(!strcmp(head->Name,"root")){                                 //è‹¥å·²åœ¨æ ¹ç›®éŒ„
             printf("already in the root\n");
         }else{                                   
-            Del_DataPath(curr_Path);                                    //??¥å?¦ï?????ä½¿ç?¨å?¯ç??å¼?ç§»é?¤DataPath??????
-            return 0;                                                   //0è¡¨ç¤ºè·¯å??å¾?ä¸?å±?
+            Del_DataPath(curr_Path);                                    //ç§»é™¤ç•¶å‰è·¯å¾‘
+            return 0;                                                   //å›å‚³0è¡¨ç¤ºå¾€ä¸Š
         }
-    }else{                                                              //å¾?ä¸?å±?
+    }else{                                                              //å¾€ä¸‹å±¤
         if (head->next != NULL) {
             temp = head->next;
             while(1){
-                if((!strcmp(temp->FileName,target)) && temp->folder==1){//å°???¾å????®é?? 
-                    exit=1;                                             //??¾å?°ç?®æ??è³????å¤?
+                if((!strcmp(temp->FileName,target)) && temp->folder==1){//æ‰¾åˆ°ç›®æ¨™è³‡æ–™å¤¾ 
+                    exit=1;                                             //è¡¨ç¤ºæˆåŠŸ
                     break;
                 }
-                if(temp->Right!=NULL){                                  //???ç©ºï??ç¹¼ç?????å°?
+                if(temp->Right!=NULL){                                  //ç¹¼çºŒå°‹æ‰¾
                     temp=temp->Right;
                 }else{
                     break;
                 }
             }
         }
-        if(exit==1){                                                    //å­???¨å????®é??
-            Add_DataPath(curr_Path,temp->FileName,temp->Left);          //æ·»å??è·¯å??               
-            return 1;                                                   //1è¡¨ç¤ºè·¯å??å¾?ä¸?èµ?
+        if(exit==1){                                                    //è‹¥æœ‰æ‰¾åˆ°
+            Add_DataPath(curr_Path,temp->FileName,temp->Left);          //å¾€ä¸‹åŠ è·¯å¾‘               
+            return 1;                                                   //å›å‚³1è¡¨ç¤ºå¾€ä¸‹
         }
     }
-    printf("Folder does not exist !\n");                                //??¾ä????°ç?®æ??è³????å¤?
-    return -1;                                                          //-1è¡¨ç¤ºå¤±æ??
+    printf("Folder does not exist !\n");                                //æŸ¥ç„¡æ­¤è³‡æ–™å¤¾
+    return -1;                                                          //å›å‚³-1
 }
 
 void OPER_rm(tDataHead *head,char target[]){
-    if(!strcmp("\0",target)){                           //è¼¸å?¥ä????®æ??æª?æ¡?"???ç¨?"ä¸???¯ç?ºç©º
+    if(!strcmp("\0",target)){                           //é˜²å‘†
         printf("File Name cannot be empty!\n");
         return;
     }
@@ -311,20 +311,20 @@ void OPER_rm(tDataHead *head,char target[]){
         temp = head->next;
 
         while(temp!=NULL)
-        {                                               //å°???¾ç?®æ??æª?æ¡?
+        {                                               //å°‹æ‰¾æª”æ¡ˆ
             if(!strcmp(temp->FileName,target) && temp->folder==0){    
-                exit=1;                                 //??¾å??
+                exit=1;                                 //æ‰¾åˆ°
                 break;
             }
-            if(temp->Right!=NULL){                      //???ç©ºï??ç¹¼ç?????å°?
+            if(temp->Right!=NULL){                      //ç¹¼çºŒæ‰¾
                 temp=temp->Right;
             }else{
                 break;
             }
         }
     }
-    if(exit==1){                                       //??®æ??æª?æ¡?å­????
-        if(temp->parent==NULL){                        //?????????çµ?
+    if(exit==1){                                       //åˆªé™¤
+        if(temp->parent==NULL){                        //è‹¥ç‚ºé¦–ä½
             head->next = temp->Right;
         }else if(temp->Right==NULL){
             temp->parent->Right=NULL;
@@ -332,10 +332,10 @@ void OPER_rm(tDataHead *head,char target[]){
             temp->parent->Right=temp->Right;
             temp->Right->parent=temp->parent;
         }
-        SizeofRemaining+=sizeof(tSaveFormat);          //??©é??ç©ºé??'??²å??'çµ?æ§?å¤§å??
-        SizeofRemaining+=temp->size;                   //??©é??ç©ºé??'??????'content??§å®¹å¤§å??
-        free(temp->content);                           //?????¾content??§å®¹ç©ºé??
-        free(temp);                                    //?????¾ç??æ§?ç©ºé??
+        SizeofRemaining+=sizeof(tSaveFormat);          //åŠ å›çµæ§‹å¤§å°
+        SizeofRemaining+=temp->size;                   //åŠ å›å…§å®¹å¤§å°
+        free(temp->content);                           //é‡‹æ”¾è¨˜æ†¶é«”
+        free(temp);                                    //é‡‹æ”¾ç¯€é»
         return;
     }else{
         printf("File does not exist !\n");
@@ -344,41 +344,41 @@ void OPER_rm(tDataHead *head,char target[]){
 }
 
 void OPER_mkdir(tDataHead *head,char target[]){
-    if(!strcmp("\0",target)){                                 //è¼¸å?¥ä????®æ??æª?æ¡?"???ç¨?"ä¸???¯ç?ºç©º
+    if(!strcmp("\0",target)){                                 //é˜²å‘†
         printf("Folder Name cannot be empty!\n");
         return;
     }
-    if (SizeofRemaining < sizeof(tSaveFormat)) {              //??¥å¤§??¼å?©é??ç©ºé????¡æ???????¾å??
+    if (SizeofRemaining < sizeof(tSaveFormat)) {              //ç©ºé–“ä¸è¶³
         printf("Not enough remaining space !\n");
         return;
     }
     
-    tDataTree* new = (tDataTree*)malloc(sizeof(tDataTree));   //??????å­????(æ¨¹ç??è³????ç¯?é»?)
-    SizeofRemaining -= sizeof(tSaveFormat);                   //??©é??ç©ºé??'æ¸????'çµ?æ§?å¤§å??
+    tDataTree* new = (tDataTree*)malloc(sizeof(tDataTree));   //æ–°å»ºè³‡æ–™å¤¾ç¯€é»
+    SizeofRemaining -= sizeof(tSaveFormat);                   //æ‰£é™¤ç©ºé–“
 
-    strcpy(new->FileName, target);                            //è³????å¤¾å??ç¨?
-    new->content = NULL;                                      //å°?è³???????æ¨???ºNULL
-    new->folder = 1;                                          //??¯è?????å¤?
-    new->Left = Create_Init_DataHead(target);                 //å­????å±¤å»ºç«?ä¸¦å??å§????Head"folder"
-    new->Right = NULL;                                        //??????å±¤é??è¨­ç?ºNULL
-    new->size = 0;                                            //contentä¹?è³????å¤§å??
+    strcpy(new->FileName, target);                            //è¨­å®šåç¨±
+    new->content = NULL;                                      //è³‡æ–™å¤¾ç„¡å…§å®¹
+    new->folder = 1;                                          //æ¨™è¨˜ç‚ºè³‡æ–™å¤¾
+    new->Left = Create_Init_DataHead(target);                 //åˆå§‹åŒ–Head
+    new->Right = NULL;                                        //ç„¡å³ç¯€é»
+    new->size = 0;                                            //å¤§å°0
 
-    if (head->next == NULL) {                                 //Head??ºç©º=>æ­¤æ??æ¡???ºè©²??®é??ä¹?ç¬¬ä?????æª?æ¡?
-        new->parent = NULL;                                   //æ­¤ç??é»???¡å??ä¸?ç¯?é»?
-        head->next = new;                                     //å°?Haed??????æ­¤ç??é»?
+    if (head->next == NULL) {                                 //è‹¥ç‚ºç¬¬ä¸€ç­†
+        new->parent = NULL;                                   
+        head->next = new;                                     
     }else{
         tDataTree* temp = head->next;            
 
-        while ((temp->Right) != NULL) {                       //èµ°è¨ª??³æ??å¾?ä¸?ç¯?é»?ä½?ç½?
+        while ((temp->Right) != NULL) {                       //èµ°è¨ªåˆ°æœ€å¾Œ
             temp = temp->Right;
         }
-        new->parent=temp;                                     //??????å¾?ä¸?ç¯?é»?å»ºç???????????çµ?
+        new->parent=temp;                                     //ä¸²æ¥
         temp->Right = new;
     }
 }
 
 void OPER_rmdir(tDataHead *head,char target[]){
-    if(!strcmp("\0",target)){                                  //è¼¸å?¥ä??è³????å¤?"???ç¨?"ä¸???¯ç?ºç©º
+    if(!strcmp("\0",target)){                                  //é˜²å‘†
         printf("Folder Name cannot be empty!\n");
         return;
     }
@@ -390,19 +390,19 @@ void OPER_rmdir(tDataHead *head,char target[]){
         temp = head->next;
 
         while(temp!=NULL)
-        {                                                     //å°???¾ç?®æ??å­???®é??
+        {                                                     //å°‹æ‰¾ç›®æ¨™
             if((!strcmp(temp->FileName,target)) && temp->folder==1){
-                exit=1;                                       //??¾å??
+                exit=1;                                       //æ‰¾åˆ°
                 break;
             }
-            if(temp->Right!=NULL){                            //???ç©ºï??ç¹¼ç?????å°?
+            if(temp->Right!=NULL){                            //ç¹¼çºŒ
                 temp=temp->Right;
             }else{
                 break;
             }
         }
-        if(exit==1){                                          //??®æ??å­???®é??å­????
-            if(temp->parent==NULL){                           //??????æ¨¹ç??çµ?æ§????çµ?
+        if(exit==1){                                          //åˆªé™¤
+            if(temp->parent==NULL){                           
                 head->next = temp->Right;
             }else if(temp->Right==NULL){
                 temp->parent->Right=NULL;
@@ -410,9 +410,9 @@ void OPER_rmdir(tDataHead *head,char target[]){
                 temp->parent->Right=temp->Right;
                 temp->Right->parent=temp->parent;
             }
-            FolderSpaceFree(temp->Left);                      //ä½¿ç?¨é???????????å­???®é????§å?©é??æª?æ¡?
-            SizeofRemaining+=sizeof(tSaveFormat);               //??©é??ç©ºé??'??????'çµ?æ§?å¤§å??
-            free(temp);                                       //?????¾ç??æ§?
+            FolderSpaceFree(temp->Left);                      //éè¿´åˆªé™¤å…§éƒ¨
+            SizeofRemaining+=sizeof(tSaveFormat);               //åŠ å›ç©ºé–“
+            free(temp);                                       //é‡‹æ”¾
             return;
         }
     }
@@ -420,64 +420,64 @@ void OPER_rmdir(tDataHead *head,char target[]){
 }
 
 void OPER_put(tDataHead* head, char target[]) {
-    if(!strcmp("\0",target)){                    //è¼¸å?¥ä????®æ??æª?æ¡?"???ç¨?"ä¸???¯ç?ºç©º
+    if(!strcmp("\0",target)){                    //é˜²å‘†
         printf("File Name connot be empty!\n");
         return;
     }
 
-    int size;                                   //æª?æ¡?å¤§å??
-    char* content;                              //æª?æ¡???§å®¹å­???¾æ??æ¨?
-    struct stat st;                             //<sys/stat.h>??²å?????ä»¶ç?????
-    FILE* fp;                                   //è³???????æ¨?
+    int size;                                   //å¤§å°
+    char* content;                              //å…§å®¹
+    struct stat st;                             //çµæ§‹
+    FILE* fp;                                   //æª”æ¡ˆæŒ‡æ¨™
 
-    fp = fopen(target, "rb");                   //ä½¿ç?¨ä????²å?¶æ?¼å????????
-    if (fp == NULL) {                           //??¥ç?ºç©ºè¡¨ç¤ºæª?æ¡?ä¸?å­????
+    fp = fopen(target, "rb");                   //é–‹æª”
+    if (fp == NULL) {                           //é–‹æª”å¤±æ•—
         printf("failed to open file '%s'\n", target);
         return;
     }
 
-    stat(target, &st);                          //??²å??æª?æ¡?å¤§å??(Byte)
+    stat(target, &st);                          //å–å¾—å¤§å°
     size = st.st_size;
 
-    if (SizeofRemaining < (sizeof(tSaveFormat)+size)) { //??¥å¤§??¼å?©é??ç©ºé????¡æ???????¾å??
+    if (SizeofRemaining < (sizeof(tSaveFormat)+size)) { //ç©ºé–“ä¸è¶³
         printf("Not enough remaining space !\n");
         fclose(fp);
         return;
     }
 
-    content = (char*)malloc(size);              //?????????ç½®å?????ç©ºé??å¤§å??å­???¾è?????
-    fread(content, 1, size, fp);                //ä½¿ç?¨å?½æ?¸å??å¤???¨æ??æ¡?è¤?è£½é?²è????¶é??
-    fclose(fp);                                 //??????æª?æ¡?
+    content = (char*)malloc(size);              //é…ç½®è¨˜æ†¶é«”
+    fread(content, 1, size, fp);                //è®€å–
+    fclose(fp);                                 //é—œæª”
 
     // -----------------------------------------------------
 
-    tDataTree* new = (tDataTree*)malloc(sizeof(tDataTree)); //??????å­????(æ¨¹ç??è³????ç¯?é»?)
-    SizeofRemaining -= sizeof(tSaveFormat);                 //??©é??ç©ºé??'??²å??'çµ?æ§?å¤§å??
+    tDataTree* new = (tDataTree*)malloc(sizeof(tDataTree)); //æ–°å»ºæª”æ¡ˆç¯€é»
+    SizeofRemaining -= sizeof(tSaveFormat);                 //æ‰£é™¤å±¬æ€§ç©ºé–“
 
-    strcpy(new->FileName, target);               //æª?æ¡????ç¨?
-    new->content = content;                      //å°?è³???????æ¨???????????????¬ç§»??³è????¶é??ä¹?ä½?ç½?
-    new->folder = 0;                             //???è³????å¤?
-    new->Left = NULL;                            //??¡å?????å±?
-    new->Right = NULL;                           //??????å±¤é??è¨­ç?ºNULL
-    new->size = size;                            //??²å??contentä¹?è³????å¤§å??
-    SizeofRemaining -= size;                     //??©é??ç©ºé??'æ¸????' content??§å®¹å¤§å??
+    strcpy(new->FileName, target);               //è¨­åç¨±
+    new->content = content;                      //è¨­å…§å®¹
+    new->folder = 0;                             //æ¨™è¨˜ç‚ºæª”æ¡ˆ
+    new->Left = NULL;                            //ç„¡å­ç¯€é»
+    new->Right = NULL;                           //ç„¡å³ç¯€é»
+    new->size = size;                            //è¨­å¤§å°
+    SizeofRemaining -= size;                     //æ‰£é™¤å…§å®¹ç©ºé–“
 
-    if (head->next == NULL) {                    //Head??ºç©º=>æ­¤æ??æ¡???ºè©²??®é??ä¹?ç¬¬ä?????æª?æ¡?
-        new->parent = NULL;                      //æ­¤ç??é»???¡å??ä¸?ç¯?é»?
-        head->next = new;                        //å°?Haed??????æ­¤ç??é»?
+    if (head->next == NULL) {                    //è‹¥ç‚ºç¬¬ä¸€ç­†
+        new->parent = NULL;                      
+        head->next = new;                        
     }else{
         tDataTree* temp = head->next;            
 
-        while ((temp->Right) != NULL) {          //èµ°è¨ª??³æ??å¾?ä¸?ç¯?é»?ä½?ç½?
+        while ((temp->Right) != NULL) {          //ä¸²æ¥è‡³å°¾ç«¯
             temp = temp->Right;
         }
-        new->parent=temp;                        //??????å¾?ä¸?ç¯?é»?å»ºç???????????çµ?
+        new->parent=temp;                        
         temp->Right = new;
     }
 }
 
 void OPER_get(tDataHead* head, char target[]) {
-    if(!strcmp("\0",target)){                           //è¼¸å?¥ä??æª?æ¡?"???ç¨?"ä¸???¯ç?ºç©º
+    if(!strcmp("\0",target)){                           //é˜²å‘†
         printf("File Name connot be empty!\n");
         return;
     }
@@ -489,42 +489,42 @@ void OPER_get(tDataHead* head, char target[]) {
         temp = head->next;
 
         while(temp!=NULL)
-        {                                               //å°???¾ç?®æ??æª?æ¡?
+        {                                               //å°‹æ‰¾
             if(!strcmp(temp->FileName,target) && temp->folder==0){    
-                exit=1;                                 //??¾å??
+                exit=1;                                 
                 break;
             }
-            if(temp->Right!=NULL){                      //???ç©ºï??ç¹¼ç?????å°?
+            if(temp->Right!=NULL){                      
                 temp=temp->Right;
             }else{
                 break;
             }
         }
     }
-    if(exit==1){                                        //??®æ??æª?æ¡?å­????
+    if(exit==1){                                        //åŒ¯å‡ºæª”æ¡ˆ
         char* content=temp->content;       
-        char FileName[20]="./Dump/";                    //è·¯å?????ç¨?
-        strcat(FileName, target);                       //è·¯å?????ç¨?+æª?æ¡????ç¨?
+        char FileName[20]="./Dump/";                    //å­˜æ”¾æ–¼Dump
+        strcat(FileName, target);                       //è·¯å¾‘
 
         #ifdef _WIN32                                  //FOR WINDOWS
-        CreateDirectory("Dump", NULL);                  //??µå»ºDumpå­???®é??
+        CreateDirectory("Dump", NULL);                  //å»ºè³‡æ–™å¤¾
         #else                                          //FOR LINUX
-        if(opendir("Dump")==NULL){                      //'\Dump'å­???¨è????? 
+        if(opendir("Dump")==NULL){                      
             mkdir("Dump",0777);
         }
         #endif
         
         FILE *fp = fopen(FileName, "wb");              
-        fwrite(content,sizeof(char),temp->size,fp);     //æª?æ¡?å¯«å??
-        fclose(fp);                                     //??????æª?æ¡????æ¨?
+        fwrite(content,sizeof(char),temp->size,fp);     //å¯«å‡º
+        fclose(fp);                                     
     }else{
-        printf("File does not exist !\n");              //??®æ??æª?æ¡?ä¸?å­????
+        printf("File does not exist !\n");              //æ‰¾ä¸åˆ°
         return;
     }
 }
 
 void OPER_cat(tDataHead* head, char target[]) {
-    if(!strcmp("\0",target)){                           //è¼¸å?¥ä??æª?æ¡?æª?æ¡?"???ç¨?"ä¸???¯ç?ºç©º
+    if(!strcmp("\0",target)){                           //é˜²å‘†
         printf("File Name connot be empty!\n");
         return;
     }
@@ -536,25 +536,25 @@ void OPER_cat(tDataHead* head, char target[]) {
         temp = head->next;
 
         while(temp!=NULL)
-        {                                               //å°???¾ç?®æ??æª?æ¡?
+        {                                               //å°‹æ‰¾æª”æ¡ˆ
             if(!strcmp(temp->FileName,target) && temp->folder==0){    
-                exit=1;                                 //??¾å??
+                exit=1;                                 
                 break;
             }
-            if(temp->Right!=NULL){                      //???ç©ºï??ç¹¼ç?????å°?
+            if(temp->Right!=NULL){                      
                 temp=temp->Right;
             }else{
                 break;
             }
         }
     }
-    if(exit==1){                                        //??®æ??æª?æ¡?å­????
-        char* content=temp->content;                    //ç´¢å????³æ??æ¡?ä½?ç½?
+    if(exit==1){                                        //å°å‡ºå…§å®¹
+        char* content=temp->content;                    
         for (int count = 0; count < temp->size; count++) {
-            printf("%c", content[count]);               //è¼¸å??
+            printf("%c", content[count]);               
         }
         printf("\n");
-    }else{                                              //??®æ??æª?æ¡?ä¸?å­????
+    }else{                                              //æ‰¾ä¸åˆ°
         printf("File does not exist !\n"); 
         return;
     }
